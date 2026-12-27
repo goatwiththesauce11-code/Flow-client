@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "flowclient",
+  "version": "2.0.0",
+  "name": "Flow Client",
+  "description": "A clean HUD client: FPS, ping, coordinates and keystrokes.",
+  "icon": "assets/flowclient/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["flow.client.FlowClient"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
