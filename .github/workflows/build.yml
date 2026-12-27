@@ -1,0 +1,29 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  mod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 9.8.0 }
+      - run: gradle build
+      - run: cp build/libs/flow-client-2.0.0.jar app/flow-client.jar
+      - uses: actions/upload-artifact@v4
+        with: { name: jar, path: app/flow-client.jar }
+  app:
+    needs: mod
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/download-artifact@v4
+        with: { name: jar, path: app }
+      - run: pip install pyinstaller==6.16.0
+      - run: pyinstaller --onefile --windowed --name FlowClient --add-data "icon.png;." --add-data "flow-client.jar;." flow_app.py
+        working-directory: app
+      - uses: actions/upload-artifact@v4
+        with: { name: FlowClient-app, path: app/dist/FlowClient.exe }
