@@ -31,7 +31,7 @@ jobs:
       - run: mv flow-client-2.0.0.jar flow-client.jar
         working-directory: flow-client/app
       - run: pip install pyinstaller==6.16.0 pillow==11.3.0
-      - run: pyinstaller --onefile --windowed --name FlowClient --add-data "icon.png;." --add-data "flow-client.jar;." flow_app.py
+      - run: pyinstaller --onedir --windowed --name FlowClient --version-file version.txt --add-data "icon.png;." --add-data "flow-client.jar;." flow_app.py
         working-directory: flow-client/app
       - uses: actions/upload-artifact@v4
-        with: { name: FlowClient-app, path: flow-client/app/dist/FlowClient.exe }
+        with: { name: FlowClient-app, path: flow-client/app/dist/FlowClient }
